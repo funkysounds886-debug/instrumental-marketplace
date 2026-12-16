@@ -55,6 +55,11 @@ upload submission, but producers can only read/edit their own rows.
 - `signInWithEmail()` sends a magic-link login email.
 - If Supabase is unreachable or unconfigured, everything falls back to the
   browser-local store in `js/store.js` - the site never breaks.
+- The storage policy only allows signed-in users to upload audio, so
+  producers must use the magic-link login first; otherwise the submission
+  details are saved server-side but the file upload is rejected (the upload
+  form tells them). Real payments are not included - connect Paystack or
+  Stripe in `js/app.js` (`initCheckout`) when ready to charge cards.
 
 ## Free-tier limits to know
 

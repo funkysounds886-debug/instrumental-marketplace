@@ -63,9 +63,11 @@ window.BV = window.BV || {};
     ready: function () { return getClient(); },
 
     saveOrder: function (order) {
+      /* No beat_id: local beat ids are slugs ("midnight-heat"), while the
+         Supabase column is a uuid FK. title + producer_slug carry the
+         reference until beats live in the database too. */
       return insert("orders", {
         local_id: order.id,
-        beat_id: order.beatId,
         title: order.title,
         producer_slug: order.producerSlug,
         genre: order.genre,
@@ -95,7 +97,10 @@ window.BV = window.BV || {};
         file_name: upload.fileName,
         file_size: upload.fileSize,
         file_type: upload.fileType,
-        status: upload.status
+        audio_path: upload.audioPath || null,
+        /* schema check allows pending|approved|rejected; the local UI
+           label is "pending review" */
+        status: "pending"
       });
     },
 

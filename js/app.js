@@ -46,7 +46,17 @@ window.BV = window.BV || {};
     if (!login) return;
     login.addEventListener("click", function (event) {
       event.preventDefault();
-      toast("Accounts arrive with the free Supabase backend - not connected yet.", "success");
+      if (BV.backend && BV.backend.enabled) {
+        var email = window.prompt("Enter your email for a magic sign-in link:");
+        if (!email || !email.trim()) return;
+        BV.backend.signInWithEmail(email.trim()).then(function () {
+          toast("Check " + email.trim() + " for your sign-in link.", "success");
+        }).catch(function () {
+          toast("Could not send the sign-in email. Please try again.", "error");
+        });
+      } else {
+        toast("Accounts arrive with the free Supabase backend - not connected yet.");
+      }
     });
   }
 
@@ -256,13 +266,16 @@ window.BV = window.BV || {};
     var form = document.querySelector(".checkout-form");
     var button = document.querySelector(".order-panel .primary-btn");
     var page = document.querySelector(".checkout-page");
+    var back = document.querySelector(".order-panel .ghost-btn");
 
     if (button) button.textContent = "Complete Purchase \u2022 " + money(total);
+    if (back) back.href = "beat-detail.html?id=" + encodeURIComponent(beat.id);
 
     if (!form) return;
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (button && button.disabled) return; /* already purchased - Enter key etc. */
       var name = form.querySelector('[name="full-name"]');
       var email = form.querySelector('[name="email"]');
       var project = form.querySelector('[name="project"]');
@@ -384,21 +397,43 @@ window.BV = window.BV || {};
         createdAt: new Date().toISOString(),
         status: "pending review"
       };
-      BV.store.addUpload(upload);
-      if (BV.backend && BV.backend.saveUpload) BV.backend.saveUpload(upload);
+      function finishUpload() {
+        BV.store.addUpload(upload);
+        var note;
+        if (upload.audioPath) {
+          note = "Audio uploaded to the server. Every beat is reviewed before it goes live.";
+        } else if (BV.backend && BV.backend.enabled) {
+          note = "Submission details saved, but the audio file did not upload. Please try again or contact support.";
+        } else {
+          note = "This demo stores the details in your browser. Audio uploads need the free Supabase backend - the file is not uploaded anywhere yet.";
+        }
+        var panel = document.createElement("div");
+        panel.className = "success-panel";
+        panel.innerHTML =
+          "<h3>Beat submitted</h3>" +
+          "<p><strong>" + esc(upload.title) + "</strong> \u2022 " + esc(upload.genre) + " \u2022 " + esc(upload.bpm) + " BPM</p>" +
+          "<p>File received: " + esc(upload.fileName) + " (" + Math.round(upload.fileSize / 1024) + " KB).</p>" +
+          '<p class="form-note">' + esc(note) + "</p>" +
+          '<a class="primary-btn full" href="producer-dashboard.html">Open dashboard</a>';
+        form.style.display = "none";
+        page.appendChild(panel);
+        toast("Beat submitted for review.", "success");
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
 
-      var panel = document.createElement("div");
-      panel.className = "success-panel";
-      panel.innerHTML =
-        "<h3>Beat submitted</h3>" +
-        "<p><strong>" + esc(upload.title) + "</strong> \u2022 " + esc(upload.genre) + " \u2022 " + esc(upload.bpm) + " BPM</p>" +
-        "<p>File received: " + esc(upload.fileName) + " (" + Math.round(upload.fileSize / 1024) + " KB).</p>" +
-        '<p class="form-note">This demo stores the details in your browser. Audio uploads need the free Supabase backend - the file is not uploaded anywhere yet.</p>' +
-        '<a class="primary-btn full" href="producer-dashboard.html">Open dashboard</a>';
-      form.style.display = "none";
-      page.appendChild(panel);
-      toast("Beat submitted for review.", "success");
-      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (BV.backend && BV.backend.enabled) {
+        var submitBtn = form.querySelector('[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Uploading\u2026"; }
+        BV.backend.currentUser()
+          .then(function (user) { return BV.backend.uploadBeatFile(file, user && user.id); })
+          .then(function (storagePath) { upload.audioPath = storagePath; })
+          .catch(function () { /* metadata still saved below; panel explains */ })
+          .then(function () { return BV.backend.saveUpload(upload); })
+          .then(finishUpload, finishUpload);
+      } else {
+        if (BV.backend && BV.backend.saveUpload) BV.backend.saveUpload(upload);
+        finishUpload();
+      }
     });
   }
 
