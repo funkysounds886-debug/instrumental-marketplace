@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body data-page="dashboard">
     <div class="container detail-shell">
       <header class="topbar topbar-simple">
         <div class="topbar-inner">
@@ -25,6 +25,8 @@
             <a href="beat-detail.html">Beat</a>
             <a href="checkout.html">Checkout</a>
           </nav>
+
+          <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
         </div>
       </header>
 
@@ -65,6 +67,7 @@
               </div>
             </div>
 
+            <div class="table-wrap">
             <table class="beats-table">
               <thead>
                 <tr>
@@ -95,6 +98,7 @@
                 </tr>
               </tbody>
             </table>
+            </div>
           </div>
 
           <aside class="panel-box">
@@ -114,5 +118,12 @@
         </section>
       </main>
     </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/backend.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>

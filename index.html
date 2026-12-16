@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body data-page="home">
     <div class="site-shell">
       <header class="topbar">
         <div class="container topbar-inner">
@@ -34,9 +34,11 @@
           </nav>
 
           <div class="nav-actions">
-            <a href="upload.html" class="ghost-btn">Log in</a>
+            <a href="#" class="ghost-btn" data-action="login">Log in</a>
             <a href="upload.html" class="primary-btn">Upload Beat</a>
           </div>
+
+          <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
         </div>
       </header>
 
@@ -81,7 +83,7 @@
                   <h2>Midnight Heat</h2>
                   <span>Rae K.</span>
                 </div>
-                <button class="play-btn" aria-label="Play">▶</button>
+                <button class="play-btn" data-play="midnight-heat" aria-label="Play Midnight Heat">▶</button>
               </div>
               <div class="wave-form" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span>
@@ -89,8 +91,8 @@
                 <span></span><span></span><span></span><span></span><span></span>
               </div>
               <div class="now-playing-actions">
-                <a href="beat-detail.html" class="ghost-btn small">Details</a>
-                <a href="beat-detail.html" class="primary-btn small">$8 License</a>
+                <a href="beat-detail.html?id=midnight-heat" class="ghost-btn small">Details</a>
+                <a href="beat-detail.html?id=midnight-heat" class="primary-btn small">$8 License</a>
               </div>
             </div>
           </div>
@@ -103,16 +105,16 @@
               <h3>What's New</h3>
             </div>
             <div class="chip-row">
-              <button class="chip active" type="button">All</button>
-              <button class="chip" type="button">Afrobeats</button>
-              <button class="chip" type="button">Amapiano</button>
-              <button class="chip" type="button">Gospel</button>
-              <button class="chip" type="button">Drill</button>
+              <button class="chip active" type="button" data-genre="All">All</button>
+              <button class="chip" type="button" data-genre="Afrobeats">Afrobeats</button>
+              <button class="chip" type="button" data-genre="Amapiano">Amapiano</button>
+              <button class="chip" type="button" data-genre="Gospel">Gospel</button>
+              <button class="chip" type="button" data-genre="Drill">Drill</button>
             </div>
           </div>
 
           <div class="feed-layout">
-            <div class="feature-stack">
+            <div class="feature-stack" id="featureStack">
               <article class="large-feature">
                 <div class="feature-cover cover-one"></div>
                 <div class="feature-overlay"></div>
@@ -121,7 +123,7 @@
                     <div class="music-label">TRENDING NOW</div>
                     <h4>City Drive</h4>
                   </div>
-                  <button class="play-btn-large" aria-label="Play City Drive">▶</button>
+                  <button class="play-btn-large" data-play="city-drive" aria-label="Play City Drive">▶</button>
                 </div>
               </article>
 
@@ -133,7 +135,7 @@
                     <div class="music-label">FRESH DROP</div>
                     <h4>Night Life</h4>
                   </div>
-                  <button class="play-btn-large" aria-label="Play Night Life">▶</button>
+                  <button class="play-btn-large" data-play="night-life" aria-label="Play Night Life">▶</button>
                 </div>
               </article>
             </div>
@@ -144,14 +146,14 @@
                 <a href="#library">See All</a>
               </div>
 
-              <ul class="trend-list">
+              <ul class="trend-list" id="trendingList">
                 <li class="trend-item-hover">
                   <div class="trend-cover c1"></div>
                   <div class="trend-copy">
                     <strong>Traffic</strong>
                     <span>Shay M.</span>
                   </div>
-                  <button class="play-dot" aria-label="Play Traffic">▶</button>
+                  <button class="play-dot" data-play="traffic" aria-label="Play Traffic">▶</button>
                 </li>
                 <li class="trend-item-hover">
                   <div class="trend-cover c2"></div>
@@ -159,7 +161,7 @@
                     <strong>Vibe Shift</strong>
                     <span>Nala B.</span>
                   </div>
-                  <button class="play-dot" aria-label="Play Vibe Shift">▶</button>
+                  <button class="play-dot" data-play="city-drive" aria-label="Play Vibe Shift">▶</button>
                 </li>
                 <li class="trend-item-hover">
                   <div class="trend-cover c3"></div>
@@ -167,7 +169,7 @@
                     <strong>Sunday Praise</strong>
                     <span>Lina S.</span>
                   </div>
-                  <button class="play-dot" aria-label="Play Sunday Praise">▶</button>
+                  <button class="play-dot" data-play="sunday-prayer" aria-label="Play Sunday Praise">▶</button>
                 </li>
                 <li class="trend-item-hover">
                   <div class="trend-cover c4"></div>
@@ -175,7 +177,7 @@
                     <strong>After Hours</strong>
                     <span>Juno Fi</span>
                   </div>
-                  <button class="play-dot" aria-label="Play After Hours">▶</button>
+                  <button class="play-dot" data-play="after-hours" aria-label="Play After Hours">▶</button>
                 </li>
               </ul>
             </aside>
@@ -190,10 +192,10 @@
             </div>
           </div>
 
-          <div class="beat-list">
+          <div class="beat-list" id="beatList">
             <article class="beat-row">
               <div class="beat-row-cover c1">
-                <button class="play-overlay" aria-label="Play Midnight Heat">▶</button>
+                <button class="play-overlay" data-play="midnight-heat" aria-label="Play Midnight Heat">▶</button>
               </div>
               <div class="beat-row-info">
                 <strong>Midnight Heat</strong>
@@ -204,14 +206,14 @@
                 <span>3:42</span>
               </div>
               <div class="beat-row-actions">
-                <button class="preview-btn">Preview</button>
-                <a href="beat-detail.html" class="primary-btn small">$8</a>
+                <button class="preview-btn" data-play="midnight-heat">Preview</button>
+                <a href="beat-detail.html?id=midnight-heat" class="primary-btn small">$8</a>
               </div>
             </article>
 
             <article class="beat-row">
               <div class="beat-row-cover c2">
-                <button class="play-overlay" aria-label="Play Voices in the City">▶</button>
+                <button class="play-overlay" data-play="voices-in-the-city" aria-label="Play Voices in the City">▶</button>
               </div>
               <div class="beat-row-info">
                 <strong>Voices in the City</strong>
@@ -222,14 +224,14 @@
                 <span>4:05</span>
               </div>
               <div class="beat-row-actions">
-                <button class="preview-btn">Preview</button>
-                <a href="beat-detail.html" class="primary-btn small">$8</a>
+                <button class="preview-btn" data-play="voices-in-the-city">Preview</button>
+                <a href="beat-detail.html?id=voices-in-the-city" class="primary-btn small">$8</a>
               </div>
             </article>
 
             <article class="beat-row">
               <div class="beat-row-cover c3">
-                <button class="play-overlay" aria-label="Play Sunday Prayer">▶</button>
+                <button class="play-overlay" data-play="sunday-prayer" aria-label="Play Sunday Prayer">▶</button>
               </div>
               <div class="beat-row-info">
                 <strong>Sunday Prayer</strong>
@@ -240,14 +242,14 @@
                 <span>3:18</span>
               </div>
               <div class="beat-row-actions">
-                <button class="preview-btn">Preview</button>
-                <a href="beat-detail.html" class="primary-btn small">$8</a>
+                <button class="preview-btn" data-play="sunday-prayer">Preview</button>
+                <a href="beat-detail.html?id=sunday-prayer" class="primary-btn small">$8</a>
               </div>
             </article>
 
             <article class="beat-row">
               <div class="beat-row-cover c4">
-                <button class="play-overlay" aria-label="Play Night Shift">▶</button>
+                <button class="play-overlay" data-play="night-shift" aria-label="Play Night Shift">▶</button>
               </div>
               <div class="beat-row-info">
                 <strong>Night Shift</strong>
@@ -258,8 +260,8 @@
                 <span>2:56</span>
               </div>
               <div class="beat-row-actions">
-                <button class="preview-btn">Preview</button>
-                <a href="beat-detail.html" class="primary-btn small">$8</a>
+                <button class="preview-btn" data-play="night-shift">Preview</button>
+                <a href="beat-detail.html?id=night-shift" class="primary-btn small">$8</a>
               </div>
             </article>
           </div>
@@ -284,7 +286,7 @@
                   <span>14 licenses</span>
                 </div>
               </div>
-              <a href="producer-dashboard.html" class="follow-btn">Follow</a>
+              <button type="button" class="follow-btn" data-follow="rae-studios">Follow</button>
             </article>
 
             <article class="producer-card">
@@ -297,7 +299,7 @@
                   <span>9 licenses</span>
                 </div>
               </div>
-              <a href="producer-dashboard.html" class="follow-btn">Follow</a>
+              <button type="button" class="follow-btn" data-follow="nala-beats">Follow</button>
             </article>
 
             <article class="producer-card">
@@ -310,7 +312,7 @@
                   <span>7 licenses</span>
                 </div>
               </div>
-              <a href="producer-dashboard.html" class="follow-btn">Follow</a>
+              <button type="button" class="follow-btn" data-follow="lina-sound">Follow</button>
             </article>
           </div>
         </section>
@@ -358,7 +360,7 @@
                 <li>✓ Download with watermark</li>
                 <li>✓ Personal use</li>
               </ul>
-              <a href="beat-detail.html" class="ghost-btn full">Download</a>
+              <a href="assets/audio/midnight-heat.wav" class="ghost-btn full" download>Download demo</a>
             </div>
 
             <div class="price-card featured">
@@ -370,7 +372,7 @@
                 <li>✓ Global streaming</li>
                 <li>✓ Lifetime access</li>
               </ul>
-              <a href="beat-detail.html" class="primary-btn full">Buy Now</a>
+              <a href="checkout.html?id=midnight-heat&license=unlimited" class="primary-btn full">Buy Now</a>
             </div>
 
             <div class="price-card">
@@ -381,7 +383,7 @@
                 <li>✓ All commercial rights</li>
                 <li>✓ Producer direct support</li>
               </ul>
-              <a href="beat-detail.html" class="ghost-btn full">Get Bundle</a>
+              <a href="checkout.html?id=midnight-heat&license=bundle" class="ghost-btn full">Get Bundle</a>
             </div>
           </div>
         </section>
@@ -410,6 +412,11 @@
       </footer>
     </div>
 
-    <script src="script.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/backend.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>

@@ -1,0 +1,12 @@
+# Jekyll / GitHub Pages build output
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# Python (demo audio tool)
+__pycache__/
+*.pyc
+
+# OS / editor noise
+.DS_Store
+*.swp

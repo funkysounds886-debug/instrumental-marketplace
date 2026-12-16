@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body data-page="beat">
     <div class="container detail-shell">
       <header class="topbar topbar-simple">
         <div class="topbar-inner">
@@ -26,6 +26,8 @@
             <a href="index.html#library">Library</a>
             <a href="producer-dashboard.html">Dashboard</a>
           </nav>
+
+          <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
         </div>
       </header>
 
@@ -111,7 +113,7 @@
               </div>
             </div>
 
-            <a href="producer-dashboard.html" class="follow-btn full">Follow Artist</a>
+            <button type="button" class="follow-btn full" data-follow="" data-follow-label="Follow Artist">Follow Artist</button>
 
             <ul class="mini-list">
               <li>12k+ streams this month</li>
@@ -122,5 +124,12 @@
         </section>
       </main>
     </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/backend.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>
