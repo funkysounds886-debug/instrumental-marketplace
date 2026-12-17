@@ -8,6 +8,6 @@
  * security policies permit. Never put the service_role key in this file.
  */
 window.BV_SUPABASE = {
-  url: "",
-  anonKey: ""
+  url: "https://coinlfpdzbtcbjfguonj.supabase.co",
+  anonKey: "sb_publishable_xqnz4pNhaOCkZtZzBbwyYA_IaSTm0Ba"
 };

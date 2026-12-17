@@ -135,6 +135,23 @@ create policy "producers read own uploads" on public.beat_uploads
   for select using (producer_id = auth.uid());
 
 -- ---------------------------------------------------------------------------
+-- Table privileges (RLS above still decides which rows each role sees)
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+
+grant select on public.profiles to anon, authenticated;
+grant insert, update, delete on public.profiles to authenticated;
+
+grant select on public.beats to anon, authenticated;
+grant insert, update, delete on public.beats to authenticated;
+
+grant insert on public.orders to anon, authenticated;
+grant select on public.orders to authenticated;
+
+grant insert on public.beat_uploads to anon, authenticated;
+grant select on public.beat_uploads to authenticated;
+
+-- ---------------------------------------------------------------------------
 -- Storage bucket for audio (run once; safe if it already exists)
 -- ---------------------------------------------------------------------------
 insert into storage.buckets (id, name, public)
